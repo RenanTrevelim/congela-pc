@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/RenanTrevelim/congela-pc/releases/latest"><b>⬇️ Baixar o CongelaPC.exe (versão mais recente)</b></a>
+</p>
+
+<p align="center">
   <img src="docs/img/4-congelado.png" width="760" alt="Tela inicial do CongelaPC com o computador congelado">
 </p>
 
@@ -17,6 +21,7 @@
 
 ## Sumário
 
+- [Baixar](#baixar)
 - [O que é](#o-que-é)
 - [Como funciona, em 1 minuto](#como-funciona-em-1-minuto)
 - [Antes de começar](#antes-de-começar)
@@ -32,6 +37,27 @@
 - [Limitações](#limitações)
 - [Alternativa sem o aplicativo](#alternativa-sem-o-aplicativo)
 - [Para desenvolvedores](#para-desenvolvedores)
+
+---
+
+## Baixar
+
+O programa **não fica** na lista de arquivos desta página (ali está só o
+código-fonte). Ele fica na área de **Releases**:
+
+1. Abra a **[última versão](https://github.com/RenanTrevelim/congela-pc/releases/latest)**
+   (ou, nesta página, procure **Releases** na coluna da direita e clique na versão
+   marcada como **Latest**).
+2. Desça até **Assets** e clique em **`CongelaPC.exe`**.
+
+| Arquivo em Assets | O que é |
+|---|---|
+| **`CongelaPC.exe`** | ✅ **O programa.** É este que você baixa. |
+| `CongelaPC.exe.sha256` | Código para conferir se o arquivo é o original ([como conferir](#o-windows-protegeu-o-computador)). |
+| Source code (zip / tar.gz) | ❌ Só o código-fonte, que o GitHub coloca sozinho. **Não é o programa.** |
+
+> 💡 O botão verde **"Code" → "Download ZIP"** também baixa só o código-fonte,
+> sem o programa.
 
 ---
 
@@ -81,6 +107,7 @@ flowchart LR
   Para ver a edição: tecla Windows → digite `winver`.
 - ✅ **Uma conta de administrador com senha.** É a sua conta, de onde você controla tudo.
 - ✅ O arquivo **`CongelaPC.exe`** (um único arquivo; cabe em qualquer pendrive).
+  Veja [onde baixar](#baixar).
 
 ---
 
@@ -269,7 +296,8 @@ de trabalho do administrador, que abre um painel equivalente sem precisar do pen
 
 ## Atualizar o CongelaPC
 
-Abra o `CongelaPC.exe` mais novo num PC que já tem o CongelaPC. Se a versão dele
+Baixe o `CongelaPC.exe` mais novo na [última versão](https://github.com/RenanTrevelim/congela-pc/releases/latest)
+e abra num PC que já tem o CongelaPC. Se a versão dele
 for mais nova, aparece uma **faixa amarela**:
 
 <p align="center"><img src="docs/img/6-atualizar-motor.png" width="720" alt="Faixa amarela oferecendo Atualizar motor"></p>
