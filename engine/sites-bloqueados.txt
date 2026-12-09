@@ -1,0 +1,89 @@
+﻿# =====================================================================
+#  SITES BLOQUEADOS (um por linha; linhas com # são ignoradas)
+# =====================================================================
+#  Todo o resto da internet fica liberado para pesquisa.
+#  "poki.com" bloqueia o site E todos os subdomínios (www.poki.com...).
+#  Dá para bloquear só um caminho: "xbox.com/play"
+#  Conteúdo adulto já é bloqueado pelo filtro de DNS; os sites adultos
+#  abaixo são só uma segunda camada de proteção.
+#  Depois de editar, use a opção "Editar sites bloqueados" do menu.
+# =====================================================================
+
+# ---------- Jogos online ----------
+poki.com
+poki.com.br
+crazygames.com
+crazygames.com.br
+friv.com
+jogos360.com.br
+clickjogos.com.br
+ojogos.com.br
+jogos.uol.com.br
+miniclip.com
+y8.com
+kizi.com
+agame.com
+armorgames.com
+kongregate.com
+addictinggames.com
+coolmathgames.com
+silvergames.com
+gamepix.com
+gamedistribution.com
+1001jogos.com.br
+slither.io
+agar.io
+krunker.io
+shellshock.io
+diep.io
+paper-io.com
+roblox.com
+minecraft.net
+# Se os alunos acharem "unblocked games" no Google Sites, descomente:
+# sites.google.com
+
+# ---------- Jogos na nuvem ----------
+now.gg
+geforcenow.com
+boosteroid.com
+xbox.com/play
+
+# ---------- Lojas e launchers de jogos ----------
+steampowered.com
+steamcommunity.com
+epicgames.com
+gog.com
+itch.io
+gamejolt.com
+riotgames.com
+leagueoflegends.com
+battle.net
+ea.com
+ubisoft.com
+
+# ---------- Downloads de jogos / pirataria ----------
+softonic.com
+softonic.com.br
+uptodown.com
+baixaki.com.br
+malavida.com
+apkpure.com
+fitgirl-repacks.site
+steamunlocked.net
+oceanofgames.com
+igg-games.com
+dodi-repacks.site
+skidrowreloaded.com
+thepiratebay.org
+1337x.to
+
+# ---------- Conteúdo adulto (2ª camada; o DNS já bloqueia) ----------
+pornhub.com
+xvideos.com
+xnxx.com
+xhamster.com
+redtube.com
+youporn.com
+onlyfans.com
+chaturbate.com
+stripchat.com

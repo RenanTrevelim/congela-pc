@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Conferir versão da tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: powershell
+        run: |
+          $versao = (python -c "import sys; sys.path.insert(0, 'app'); from versao import VERSAO_APP; print(VERSAO_APP)").Trim()
+          $tag = '${{ github.ref_name }}'.TrimStart('v')
+          if ($tag -ne $versao) {
+            Write-Host "::error::A tag v$tag não bate com VERSAO_APP = $versao (app/versao.py)"
+            exit 1
+          }
+
+      - name: Validar motor (parser do PowerShell)
+        shell: powershell
+        run: |
+          $tokens = $null; $erros = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\engine\CongelaPC.ps1", [ref]$tokens, [ref]$erros) | Out-Null
+          if ($erros.Count -gt 0) {
+            $erros | ForEach-Object { Write-Host "::error file=engine/CongelaPC.ps1,line=$($_.Extent.StartLineNumber)::$($_.Message)" }
+            exit 1
+          }
+          Write-Host 'Sem erros de sintaxe.'
+
+      - name: Validar motor (PSScriptAnalyzer)
+        shell: powershell
+        run: |
+          if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) {
+            Set-PSRepository PSGallery -InstallationPolicy Trusted
+            Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          }
+          $achados = Invoke-ScriptAnalyzer -Path engine\CongelaPC.ps1 -Severity Error
+          $achados | Format-Table RuleName, Line, Message -AutoSize -Wrap
+          if ($achados) {
+            $achados | ForEach-Object { Write-Host "::error file=engine/CongelaPC.ps1,line=$($_.Line)::$($_.RuleName): $($_.Message)" }
+            exit 1
+          }
+          Write-Host 'PSScriptAnalyzer: nenhum erro.'
+
+      - name: Gerar CongelaPC.exe
+        shell: powershell
+        run: .\build.ps1 -SemVenv
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CongelaPC
+          path: |
+            dist/CongelaPC.exe
+            dist/CongelaPC.exe.sha256
+
+      - name: Publicar na Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/CongelaPC.exe
+            dist/CongelaPC.exe.sha256
+          generate_release_notes: true

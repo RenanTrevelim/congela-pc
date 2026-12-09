@@ -1,0 +1,17 @@
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Saídas do build (PyInstaller)
+build/
+dist/
+*.spec
+*.exe
+
+# Sistema / editores
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
